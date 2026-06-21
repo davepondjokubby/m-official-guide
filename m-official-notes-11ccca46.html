@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>爱游戏 · 一处安静的站点介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f9f6f0;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, sans-serif;
+      line-height: 1.7;
+      color: #2e2b27;
+      padding: 2rem 1.2rem;
+    }
+
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* 整篇文章卡片感，但保持米白呼吸 */
+    .article-card {
+      background-color: #fefcf8;
+      border-radius: 28px;
+      padding: 2.4rem 2rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03), 0 1px 4px rgba(0, 0, 0, 0.04);
+      transition: box-shadow 0.2s;
+    }
+
+    @media (max-width: 540px) {
+      body {
+        padding: 1rem 0.8rem;
+      }
+      .article-card {
+        padding: 1.6rem 1.2rem;
+        border-radius: 20px;
+      }
+    }
+
+    /* 开场短句 —— 小而有力 */
+    .opening {
+      font-size: 1.25rem;
+      font-weight: 380;
+      letter-spacing: 0.01em;
+      border-left: 4px solid #d9c9b0;
+      padding-left: 1.2rem;
+      margin-bottom: 1.8rem;
+      color: #4d443b;
+      line-height: 1.6;
+    }
+
+    .opening strong {
+      font-weight: 500;
+      color: #2d231c;
+    }
+
+    /* 普通段落间距 */
+    p {
+      margin-bottom: 1.2rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 460;
+      letter-spacing: 0.5px;
+      margin: 2rem 0 0.8rem 0;
+      color: #2d231c;
+      border-bottom: 1px solid #ede4d6;
+      padding-bottom: 0.25rem;
+    }
+
+    /* 特点列表 – 温和、无图标、有呼吸 */
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .feature-list li {
+      background-color: #f7f2ea;
+      border-radius: 40px;
+      padding: 0.8rem 1.2rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+      color: #332d27;
+      border: 1px solid #ede4d6;
+      transition: background 0.15s;
+    }
+
+    .feature-list li:hover {
+      background-color: #efe8dd;
+    }
+
+    .feature-list li::before {
+      content: "·";
+      font-weight: 700;
+      margin-right: 0.6rem;
+      color: #a38d72;
+    }
+
+    /* 引用块 / 提示框 */
+    .notice-box {
+      background-color: #f3ede5;
+      border-radius: 24px;
+      padding: 1.2rem 1.4rem;
+      margin: 1.8rem 0;
+      border: 1px solid #e1d5c4;
+      color: #3e352e;
+      font-size: 0.94rem;
+    }
+
+    .notice-box strong {
+      font-weight: 500;
+      color: #2d231c;
+    }
+
+    /* 联系或场景小卡片 (内嵌提示) */
+    .scene-note {
+      background: #fcf9f4;
+      border-radius: 20px;
+      padding: 1rem 1.2rem;
+      margin: 1.6rem 0;
+      border: 1px solid #e6ddce;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .scene-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 温和结尾 —— 像一段安静的收束 */
+    .ending {
+      margin-top: 2.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ede4d6;
+      font-size: 0.95rem;
+      color: #5b4f44;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.8rem;
+    }
+
+    .ending a {
+      color: #4f3f30;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #c9b8a0;
+      font-weight: 370;
+      transition: color 0.15s;
+    }
+
+    .ending a:hover {
+      color: #1f1710;
+      text-decoration-color: #9b866b;
+    }
+
+    .small-note {
+      font-size: 0.85rem;
+      color: #796b5d;
+    }
+
+    /* 内文链接可通用 */
+    .inline-link {
+      color: #4a3b2e;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #c9b8a0;
+      transition: color 0.1s;
+    }
+
+    .inline-link:hover {
+      color: #1f1710;
+      text-decoration-color: #8f7b62;
+    }
+
+    /* 段落中引用样式 */
+    .quote-em {
+      background: #f2ebe0;
+      padding: 0.08rem 0.4rem;
+      border-radius: 6px;
+      font-style: normal;
+      color: #3e352e;
+    }
+
+    /* 间距辅助 */
+    .mt-1 { margin-top: 0.8rem; }
+    .mb-0 { margin-bottom: 0; }
+
+    /* 响应式调整 */
+    @media (max-width: 420px) {
+      .opening {
+        font-size: 1.1rem;
+        padding-left: 1rem;
+      }
+      h2 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="article-card">
+
+    <!-- 开场短句 ｜ 像一个安静的引子 -->
+    <div class="opening">
+      <strong>有些事情并不喧闹，</strong><br>
+      却在一次次浏览中慢慢清晰。<br>
+      关于「爱游戏」的这次整理，更像是一份站点的温和说明。
+    </div>
+
+    <!-- 承接段落：站点介绍 + 可信说明  -->
+    <p>
+      <a href="https://m-official-i-game.com.cn" class="inline-link">爱游戏</a> 
+      是一处围绕游戏内容展开的线上位置。从信息呈现的角度看，它并不追求铺陈夸张的标语，而是尝试用更平实的方式去整理、陈列与游戏有关的材料。如果你恰好想了解某个方向或回顾某些信息，这个站点或许能提供一个不慌不忙的参照。
+    </p>
+
+    <p>
+      站点的结构偏向于分类与索引，没有过多的视觉干扰。每个页面的重心都在文字与链接本身，换句话说，它更像一个安静的参考面板，而不是一个充满弹窗与横幅的营销场所。对于希望快速定位信息、不想被冗余内容分心的人而言，这种处理方式或许恰好对味。
+    </p>
+
+    <!-- 特点列表（四个要点，温和且具体） -->
+    <h2>几个可以注意的方向</h2>
+    <ul class="feature-list">
+      <li>内容围绕游戏分类、背景说明与实用索引展开，不堆砌主观评价</li>
+      <li>页面采用较低的对比度与柔和的背景色，阅读时眼睛负担较小</li>
+      <li>导航路径相对直接，各板块之间通过文字链接衔接，没有复杂的菜单层级</li>
+      <li>站点未嵌入第三方追踪脚本或大幅广告，信息呈现相对独立</li>
+    </ul>
+
+    <!-- 引用块 / 提示框：可信说明的延伸 -->
+    <div class="notice-box">
+      <strong>一点说明</strong> —— 如果你是通过社交推荐或搜索引擎找到这里，可以把它当作一个普通的兴趣整理页。它不收集用户数据，也不包含任何激励性注册流程。站内链接均指向公开内容或已注明来源的介绍。
+    </div>
+
+    <!-- 场景小段落：什么情况下可以打开这个站点 -->
+    <div class="scene-note">
+      <p><strong>可能适合的场景</strong></p>
+      <p>当你只是想浏览游戏相关的介绍，而不希望被弹窗、自动播放视频或者排行榜打乱节奏时，<a href="https://m-official-i-game.com.cn" class="inline-link">爱游戏</a> 的页面布局或许会让你感到顺畅。无论是查阅某一类游戏的背景，还是单纯想在一个干净的环境里随意看看，这里的节奏都比较缓慢。</p>
+      <p class="mt-1 mb-0">另外，站点没有强制注册或留言功能，所有内容都直接可见，这一点对只想阅读的人来说比较友好。</p>
+    </div>
+
+    <!-- 一个简短的 FAQ 摘要（不设问号，更像总结） -->
+    <h2>FAQ 摘要</h2>
+    <p>
+      <span class="quote-em">内容更新频率？</span> 不定期，但每次调整都会体现在首页记录里。<br>
+      <span class="quote-em">是否接受投稿或合作？</span> 目前页面没有设置投稿通道，只作为既有内容的整理与展示。<br>
+      <span class="quote-em">移动端浏览效果</span> —— 页面自适应，在手机上也保持米白背景与清晰字体，无需横向缩放。
+    </p>
+
+    <!-- 温和结尾：嵌入链接 + 一句收束 -->
+    <div class="ending">
+      <span>整理自 <a href="https://m-official-i-game.com.cn">爱游戏</a> · 一份安静的索引</span>
+      <span class="small-note">2025 · 内容方向保持简单</span>
+    </div>
+
+    <!-- 最后一小段说明，让人感觉页面是完整的 -->
+    <p style="margin-top: 1.2rem; font-size: 0.9rem; color: #6c5d4e;">
+      以上介绍基于站点当前结构撰写，不构成任何形式的承诺或保证。如果你希望直接浏览内容，可以随时通过上方链接进入。
+    </p>
+
+  </div><!-- /.article-card -->
+</div><!-- /.page -->
+</body>
+</html>

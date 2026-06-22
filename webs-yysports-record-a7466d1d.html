@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>易游体育 · 运动体验的另一种节奏</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fafaf8;
+      color: #1e1e1c;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* hero */
+    .hero {
+      margin-bottom: 4rem;
+      padding-top: 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 450;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #161615;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(to right, #386641, #6a994e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #4a4a47;
+      max-width: 600px;
+      margin-top: 0.75rem;
+    }
+
+    /* 区块通用 */
+    section {
+      margin-bottom: 4rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 480;
+      letter-spacing: -0.01em;
+      color: #1f1f1d;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid #e3e3df;
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 460;
+      margin-bottom: 0.4rem;
+      color: #2b2b29;
+    }
+
+    p, li {
+      font-size: 1rem;
+      color: #3c3c39;
+      margin-bottom: 0.9rem;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    li {
+      padding-left: 1.2rem;
+      position: relative;
+      margin-bottom: 0.75rem;
+    }
+
+    li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: #8f8f89;
+    }
+
+    /* 卡片式优势 */
+    .advantage-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .advantage-item {
+      background: #ffffff;
+      padding: 1.25rem 1.5rem;
+      border-radius: 12px;
+      border: 1px solid #eeeeea;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .advantage-item:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .advantage-item h3 {
+      margin-bottom: 0.2rem;
+    }
+
+    .advantage-item p {
+      margin-bottom: 0;
+      font-size: 0.95rem;
+    }
+
+    /* 说明区 (场景) */
+    .scene-block {
+      background: #f3f3ef;
+      padding: 1.6rem 1.8rem;
+      border-radius: 16px;
+      margin: 1.8rem 0;
+    }
+
+    .scene-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* FAQ 摘要 */
+    .faq-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .faq-question {
+      font-weight: 480;
+      font-size: 1.05rem;
+      color: #1e1e1c;
+      margin-bottom: 0.2rem;
+    }
+
+    .faq-answer {
+      color: #5a5a56;
+      padding-left: 0.2rem;
+      border-left: 2px solid #d4d4ce;
+      padding-left: 1rem;
+    }
+
+    /* 底部链接 */
+    .footer-note {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e3e3df;
+      font-size: 0.95rem;
+      color: #6b6b66;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.2rem;
+    }
+
+    .footer-note a {
+      color: #3f6b43;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+
+    .footer-note a:hover {
+      border-bottom-color: #3f6b43;
+    }
+
+    .small-meta {
+      font-size: 0.85rem;
+      color: #94948e;
+      margin-left: auto;
+    }
+
+    /* 响应式 */
+    @media (max-width: 600px) {
+      .page {
+        padding: 2rem 1.2rem 4rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .advantage-item {
+        padding: 1rem 1.2rem;
+      }
+      .scene-block {
+        padding: 1.2rem 1.3rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+      h2 {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* 援引链接自然融入句子 */
+    .inline-link {
+      color: #3f6b43;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #b7ccb3;
+      font-weight: 450;
+    }
+
+    .inline-link:hover {
+      text-decoration-color: #3f6b43;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- hero -->
+    <header class="hero">
+      <h1>在运动中<br>找到自己的<em>节奏</em></h1>
+      <p>运动不只有胜负与数据，还有一种更贴近身体的表达。易游体育所理解的体验，是让每一次出发都带着轻松的期待。</p>
+    </header>
+
+    <!-- 优势区 -->
+    <section>
+      <h2>一些不同之处</h2>
+      <div class="advantage-grid">
+        <div class="advantage-item">
+          <h3>内容与视角</h3>
+          <p>不只关注赛事结果，也讲述运动中的日常、人的状态、场边的细节——这些容易被忽略但真实存在的东西。</p>
+        </div>
+        <div class="advantage-item">
+          <h3>界面与节奏</h3>
+          <p>没有密集弹窗与复杂跳转。信息结构偏向安静，留出空间让你按照自己的速度浏览。</p>
+        </div>
+        <div class="advantage-item">
+          <h3>不止于资讯</h3>
+          <p>从训练思路到运动心理，从装备选择到恢复建议，尝试把体育当作一种持续的生活方式来呈现。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 说明区：叙述感场景切入 -->
+    <section>
+      <h2>场景并非预设</h2>
+      <div class="scene-block">
+        <p>你可能是周末约朋友打两局球的人，也可能只是在通勤路上翻几篇运动随笔。这里没有必须遵守的观看流程，也没有“你应该知道”的催促。</p>
+        <p>在<a href="https://webs-yysports.com" class="inline-link">易游体育</a>，内容像一场没有教练的慢跑——路线由自己决定，速度自然调节。有些文章适合配咖啡读，有些则适合运动后拉伸时扫两眼。</p>
+        <p style="margin-top: 0.6rem; font-style: italic; color: #6a6a65;">我们相信，运动不需要被定义成某种姿态，它本来就是生活里的一段呼吸。</p>
+      </div>
+    </section>
+
+    <!-- FAQ 摘要 (三个典型问题) -->
+    <section>
+      <h2>一些常被问起的事</h2>
+      <div class="faq-item">
+        <div class="faq-question">这个网站主要覆盖哪些运动？</div>
+        <div class="faq-answer">没有严格边界。团队球类、耐力运动、户外探险、日常健身都在视野内，更看重内容本身是否有启发，而不是运动品类是否热门。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">内容更新频率如何？</div>
+        <div class="faq-answer">不追求日更。每周 3–5 篇为主，偶尔更少，但每篇都会花时间打磨信息细节与可读性。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">是否提供训练计划或定制服务？</div>
+        <div class="faq-answer">目前没有。平台定位是内容与社区方向，不过许多文章里会提及通用的训练思路和参考资料，可以作为自我规划的起点。</div>
+      </div>
+    </section>
+
+    <!-- 底部链接自然嵌入 -->
+    <footer class="footer-note">
+      <span>© 易游体育 · 克制地运动</span>
+      <a href="https://webs-yysports.com">易游体育</a>
+      <span class="small-meta">内容仅供参考 · 量力而行</span>
+    </footer>
+
+  </div>
+</body>
+</html>
